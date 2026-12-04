@@ -7,6 +7,7 @@ const FEED_URL =
 
 const TOTAL_PAGES = 10;
 const GAMES_PER_PAGE = 50;
+const RELATED_GAMES_COUNT = 6;
 
 const gamesDir = path.join(process.cwd(), "games");
 const manifestPath = path.join(gamesDir, "_generated.json");
@@ -20,24 +21,74 @@ function escapeHtml(value) {
     .replace(/'/g, "&#039;");
 }
 
+function escapeXml(value) {
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
 function slugify(text) {
-  return String(text || "game")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .substring(0, 80) || "game";
+  return (
+    String(text || "game")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .substring(0, 80) || "game"
+  );
+}
+
+function cleanText(value) {
+  return String(value || "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function truncateText(text, maxLength = 160) {
+  const cleaned = cleanText(text);
+  if (cleaned.length <= maxLength) {
+    return cleaned;
+  }
+  return `${cleaned.slice(0, maxLength - 3).trim()}...`;
 }
 
 function getTitle(game) {
-  return (
+  return cleanText(
     game.title ||
-    game.name ||
-    game.game_name ||
-    game.gameTitle ||
-    "Free Online Game"
+      game.name ||
+      game.game_name ||
+      game.gameTitle ||
+      "Free Online Game"
   );
+}
+
+function getCategory(game) {
+  return cleanText(
+    game.category ||
+      game.genre ||
+      game.cat ||
+      "Arcade"
+  );
+}
+
+function getInstructions(game, title, category) {
+  const rawInstructions = cleanText(
+    game.instructions ||
+      game.controls ||
+      game.how_to_play ||
+      ""
+  );
+
+  if (rawInstructions && rawInstructions.length >= 20) {
+    return rawInstructions;
+  }
+
+  return `Launch ${title} directly in your browser. Use your mouse or keyboard controls to interact with the game screen, complete objectives, and beat your high score in this ${category} title.`;
 }
 
 function getGameUrl(game) {
@@ -64,18 +115,27 @@ function getThumbnail(game) {
   );
 }
 
-function getDescription(game, title) {
-  const description =
+function getDescription(game, title, category) {
+  const rawDescription = cleanText(
     game.description ||
-    game.desc ||
-    game.summary ||
-    "";
+      game.desc ||
+      game.summary ||
+      ""
+  );
 
-  if (description) {
-    return description;
+  if (rawDescription && rawDescription.length >= 40) {
+    return rawDescription;
   }
 
-  return `Play ${title} online for free on ArcadePulse. Enjoy this browser game instantly with no download required.`;
+  return `Play ${title} online for free on ArcadePulse. Dive into this ${category} browser game with instant play, no downloads required, and smooth desktop or mobile support.`;
+}
+
+function getTips(title, category) {
+  return [
+    `Take the first moments in ${title} to test responsiveness and controls before rushing into high-risk moves.`,
+    `In ${category} games, pattern recognition and steady timing usually beat frantic button-mashing.`,
+    `Replay ${title} to refine your route, optimize resource use, and set a stronger personal record.`
+  ];
 }
 
 function validUrl(value) {
@@ -103,7 +163,7 @@ async function getGames() {
   const allGames = [];
 
   for (let page = 1; page <= TOTAL_PAGES; page++) {
-    const url = `${FEED_URL}${page}`;
+    const url = `${FEED_URL}${page}&limit=${GAMES_PER_PAGE}`;
 
     console.log(
       `Downloading GameMonetize page ${page}/${TOTAL_PAGES}...`
@@ -153,7 +213,6 @@ async function getGames() {
       );
 
       allGames.push(...games);
-
     } catch (error) {
       console.log(
         `Error while downloading page ${page}: ${error.message}`
@@ -164,34 +223,125 @@ async function getGames() {
   return allGames;
 }
 
-function createGameHtml(game, slug) {
-  const title = getTitle(game);
-  const gameUrl = validUrl(getGameUrl(game));
-  const thumbnail = validUrl(getThumbnail(game));
-  const description = getDescription(game, title);
+function getRelatedGames(allGames, currentSlug, category) {
+  const sameCategory = allGames.filter(
+    item =>
+      item.slug !== currentSlug &&
+      item.category.toLowerCase() === category.toLowerCase()
+  );
+
+  const fallback = allGames.filter(
+    item => item.slug !== currentSlug
+  );
+
+  const combined = [...sameCategory, ...fallback];
+  const unique = [];
+  const seen = new Set();
+
+  for (const item of combined) {
+    if (!seen.has(item.slug)) {
+      seen.add(item.slug);
+      unique.push(item);
+    }
+    if (unique.length >= RELATED_GAMES_COUNT) {
+      break;
+    }
+  }
+
+  return unique;
+}
+
+function createGameHtml(gameMeta, relatedGames) {
+  const {
+    title,
+    slug,
+    gameUrl,
+    thumbnail,
+    category,
+    description,
+    instructions,
+    tips
+  } = gameMeta;
 
   if (!gameUrl) {
     return null;
   }
 
   const safeTitle = escapeHtml(title);
+  const safeCategory = escapeHtml(category);
   const safeDescription = escapeHtml(description);
+  const safeMetaDescription = escapeHtml(
+    truncateText(description, 158)
+  );
+  const safeInstructions = escapeHtml(instructions);
   const safeGameUrl = escapeHtml(gameUrl);
   const safeThumbnail = escapeHtml(thumbnail);
+  const canonical = `${BASE_URL}/games/${slug}.html`;
 
   const image = thumbnail
     ? `
       <img
         src="${safeThumbnail}"
-        alt="${safeTitle}"
+        alt="${safeTitle} gameplay preview"
         class="game-image"
         loading="lazy"
       >
     `
     : "";
 
-  const canonical =
-    `${BASE_URL}/games/${slug}.html`;
+  const tipsHtml = tips
+    .map(tip => `<li>${escapeHtml(tip)}</li>`)
+    .join("");
+
+  const relatedHtml = relatedGames
+    .map(
+      item => `
+      <a class="related-card" href="${BASE_URL}/games/${escapeHtml(item.slug)}.html">
+        <span class="related-cat">${escapeHtml(item.category)}</span>
+        <strong class="related-title">${escapeHtml(item.title)}</strong>
+      </a>
+    `
+    )
+    .join("");
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "VideoGame",
+        name: title,
+        description: description,
+        genre: category,
+        applicationCategory: "Game",
+        playMode: "SinglePlayer",
+        url: canonical,
+        ...(thumbnail ? { image: thumbnail } : {})
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: `${BASE_URL}/`
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Games",
+            item: `${BASE_URL}/games/`
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: title,
+            item: canonical
+          }
+        ]
+      }
+    ]
+  };
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -206,12 +356,12 @@ function createGameHtml(game, slug) {
 >
 
 <title>
-${safeTitle} - Play Free Online | ArcadePulse
+${safeTitle} - Play Free ${safeCategory} Game Online | ArcadePulse
 </title>
 
 <meta
   name="description"
-  content="${safeDescription}"
+  content="${safeMetaDescription}"
 >
 
 <meta
@@ -231,7 +381,7 @@ ${safeTitle} - Play Free Online | ArcadePulse
 
 <meta
   property="og:description"
-  content="${safeDescription}"
+  content="${safeMetaDescription}"
 >
 
 <meta
@@ -271,15 +421,40 @@ body {
 header {
   background: #0b1d35;
   border-bottom: 1px solid #1b3557;
-  padding: 20px;
-  text-align: center;
+  padding: 18px 20px;
 }
 
-header a {
+.nav-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+header a.brand {
   color: #4da3ff;
   text-decoration: none;
-  font-size: 28px;
+  font-size: 26px;
   font-weight: bold;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+nav a {
+  color: #d6e4f5;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #4da3ff;
 }
 
 main {
@@ -288,10 +463,26 @@ main {
   padding: 25px 15px 60px;
 }
 
+.badge {
+  display: inline-block;
+  background: #122b4d;
+  color: #7cc0ff;
+  border: 1px solid #264c7d;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.hero-head {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
 h1 {
   text-align: center;
   font-size: 32px;
-  margin-bottom: 15px;
+  margin: 0 0 12px;
 }
 
 .description {
@@ -299,15 +490,16 @@ h1 {
   margin: 0 auto 25px;
   color: #b8c7d9;
   text-align: center;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .game-image {
   display: block;
   width: 100%;
-  max-width: 400px;
+  max-width: 360px;
   margin: 0 auto 25px;
   border-radius: 12px;
+  border: 1px solid #1b3557;
 }
 
 .game-container {
@@ -326,9 +518,82 @@ iframe {
   background: #000000;
 }
 
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.guide-card {
+  background: #0b1d35;
+  border: 1px solid #1b3557;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.guide-card h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: #4da3ff;
+}
+
+.guide-card p,
+.guide-card li {
+  color: #c6d5e8;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.guide-card ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.related-section {
+  margin-top: 35px;
+}
+
+.related-section h2 {
+  font-size: 22px;
+  margin: 0 0 16px;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.related-card {
+  display: block;
+  background: #0b1d35;
+  border: 1px solid #1b3557;
+  border-radius: 10px;
+  padding: 14px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.related-card:hover {
+  border-color: #4da3ff;
+}
+
+.related-cat {
+  display: block;
+  font-size: 11px;
+  color: #7cc0ff;
+  margin-bottom: 6px;
+}
+
+.related-title {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
 .back {
   display: inline-block;
-  margin-top: 25px;
+  margin-top: 28px;
   color: #4da3ff;
   text-decoration: none;
 }
@@ -338,10 +603,29 @@ iframe {
 }
 
 footer {
-  padding: 30px;
+  padding: 30px 20px;
   text-align: center;
   color: #8294aa;
   border-top: 1px solid #1b3557;
+  background: #0b1d35;
+}
+
+.footer-links {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.footer-links a {
+  color: #9cb2cc;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.footer-links a:hover {
+  color: #4da3ff;
 }
 
 @media (max-width: 700px) {
@@ -359,13 +643,7 @@ footer {
 </style>
 
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "VideoGame",
-  "name": ${JSON.stringify(title)},
-  "description": ${JSON.stringify(description)},
-  "url": ${JSON.stringify(canonical)}
-}
+${JSON.stringify(jsonLd, null, 2)}
 </script>
 
 </head>
@@ -373,18 +651,28 @@ footer {
 <body>
 
 <header>
-
-<a href="${BASE_URL}/">
-ArcadePulse
-</a>
-
+  <div class="nav-wrap">
+    <a class="brand" href="${BASE_URL}/">
+      ArcadePulse
+    </a>
+    <nav aria-label="Primary Navigation">
+      <a href="${BASE_URL}/">Home</a>
+      <a href="${BASE_URL}/games/">All Games</a>
+      <a href="${BASE_URL}/about.html">About</a>
+      <a href="${BASE_URL}/privacy.html">Privacy</a>
+      <a href="${BASE_URL}/contact.html">Contact</a>
+    </nav>
+  </div>
 </header>
 
 <main>
 
-<h1>
-${safeTitle}
-</h1>
+<div class="hero-head">
+  <span class="badge">${safeCategory}</span>
+  <h1>
+    ${safeTitle}
+  </h1>
+</div>
 
 <p class="description">
 ${safeDescription}
@@ -404,6 +692,26 @@ ${image}
 
 </div>
 
+<section class="guide-grid" aria-label="Game Guide">
+  <article class="guide-card">
+    <h2>How to Play ${safeTitle}</h2>
+    <p>${safeInstructions}</p>
+  </article>
+  <article class="guide-card">
+    <h2>Tips &amp; Gameplay Notes</h2>
+    <ul>
+      ${tipsHtml}
+    </ul>
+  </article>
+</section>
+
+<section class="related-section" aria-label="More Games">
+  <h2>More Free Games to Try</h2>
+  <div class="related-grid">
+    ${relatedHtml}
+  </div>
+</section>
+
 <a
   class="back"
   href="${BASE_URL}/"
@@ -415,8 +723,16 @@ ${image}
 
 <footer>
 
-© ${new Date().getFullYear()}
-ArcadePulse — Free Online Games
+<div>
+© ${new Date().getFullYear()} ArcadePulse — Free Online Games
+</div>
+<div class="footer-links">
+  <a href="${BASE_URL}/">Home</a>
+  <a href="${BASE_URL}/games/">All Games</a>
+  <a href="${BASE_URL}/about.html">About Us</a>
+  <a href="${BASE_URL}/privacy.html">Privacy Policy</a>
+  <a href="${BASE_URL}/contact.html">Contact</a>
+</div>
 
 </footer>
 
@@ -431,9 +747,10 @@ function createGamesIndex(games) {
     .map(
       game => `
 <li>
-  <a href="/games/${game.slug}.html">
+  <a href="${BASE_URL}/games/${escapeHtml(game.slug)}.html">
     ${escapeHtml(game.title)}
   </a>
+  <span>(${escapeHtml(game.category)})</span>
 </li>
 `
     )
@@ -457,7 +774,7 @@ All Free Online Games | ArcadePulse
 
 <meta
   name="description"
-  content="Browse and play free online games on ArcadePulse."
+  content="Browse and play free online browser games by genre on ArcadePulse with instant play and no downloads."
 >
 
 <meta
@@ -478,7 +795,7 @@ body {
   font-family: Arial, sans-serif;
   max-width: 1000px;
   margin: auto;
-  padding: 30px;
+  padding: 30px 20px 60px;
 }
 
 a {
@@ -489,18 +806,26 @@ li {
   margin: 10px 0;
 }
 
+span {
+  color: #9cb2cc;
+  font-size: 13px;
+  margin-left: 6px;
+}
+
 </style>
 
 </head>
 
 <body>
 
+<p><a href="${BASE_URL}/">← Back to Home</a></p>
+
 <h1>
 All Free Online Games
 </h1>
 
 <p>
-Browse and play free online games on ArcadePulse.
+Browse and play free online games on ArcadePulse (${games.length} titles available).
 </p>
 
 <ul>
@@ -515,48 +840,51 @@ ${list}
 }
 
 function createSitemap(games) {
+  const lastmod = new Date().toISOString().split("T")[0];
   const urls = [];
 
   urls.push(`
-<url>
-  <loc>${BASE_URL}/</loc>
-  <changefreq>daily</changefreq>
-  <priority>1.0</priority>
-</url>
-`);
+  <url>
+    <loc>${escapeXml(BASE_URL)}/</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>`);
 
   urls.push(`
-<url>
-  <loc>${BASE_URL}/games/</loc>
-  <changefreq>daily</changefreq>
-  <priority>0.8</priority>
-</url>
-`);
+  <url>
+    <loc>${escapeXml(BASE_URL)}/games/</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>`);
 
   for (const game of games) {
     urls.push(`
-<url>
-  <loc>${BASE_URL}/games/${game.slug}.html</loc>
-  <changefreq>weekly</changefreq>
-  <priority>0.7</priority>
-</url>
-`);
+  <url>
+    <loc>${escapeXml(BASE_URL)}/games/${escapeXml(game.slug)}.html</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>`);
   }
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-
 <urlset
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
 >
-
 ${urls.join("")}
-
 </urlset>
 `;
 }
 
-async function main() {
+function isSafeChildPath(parentDir, targetPath) {
+  const resolvedParent = path.resolve(parentDir);
+  const resolvedTarget = path.resolve(targetPath);
+  return resolvedTarget.startsWith(`${resolvedParent}${path.sep}`);
+}
 
+async function main() {
   console.log("");
   console.log("====================================");
   console.log(" ArcadePulse SEO Game Generator");
@@ -569,125 +897,108 @@ async function main() {
 
   // Remove ONLY files created by this generator previously.
   if (fs.existsSync(manifestPath)) {
-
     try {
-
       const oldFiles = JSON.parse(
-        fs.readFileSync(
-          manifestPath,
-          "utf8"
-        )
+        fs.readFileSync(manifestPath, "utf8")
       );
 
-      for (const filename of oldFiles) {
-
-        const filePath =
-          path.join(
-            gamesDir,
-            filename
-          );
-
-        if (fs.existsSync(filePath)) {
-          fs.unlinkSync(filePath);
+      if (Array.isArray(oldFiles)) {
+        for (const filename of oldFiles) {
+          if (typeof filename !== "string") {
+            continue;
+          }
+          const filePath = path.join(gamesDir, filename);
+          if (
+            isSafeChildPath(gamesDir, filePath) &&
+            fs.existsSync(filePath)
+          ) {
+            fs.unlinkSync(filePath);
+          }
         }
-
       }
-
     } catch (error) {
-
       console.log(
         "Previous manifest could not be read."
       );
-
     }
   }
 
-  const rawGames =
-    await getGames();
+  const rawGames = await getGames();
 
   console.log("");
   console.log(
     `Total games received: ${rawGames.length}`
   );
 
-  const usedSlugs =
-    new Set();
-
-  const generatedGames =
-    [];
+  const usedSlugs = new Set();
+  const seenGameUrls = new Set();
+  const preparedGames = [];
 
   for (const game of rawGames) {
+    const title = getTitle(game);
+    const gameUrl = validUrl(getGameUrl(game));
 
-    const title =
-      getTitle(game);
-
-    const gameUrl =
-      validUrl(
-        getGameUrl(game)
-      );
-
-    if (!title || !gameUrl) {
+    if (!title || !gameUrl || seenGameUrls.has(gameUrl)) {
       continue;
     }
 
-    let baseSlug =
-      slugify(title);
+    seenGameUrls.add(gameUrl);
 
-    let slug =
-      baseSlug;
+    const category = getCategory(game);
+    const description = getDescription(game, title, category);
+    const instructions = getInstructions(game, title, category);
+    const thumbnail = validUrl(getThumbnail(game));
+    const tips = getTips(title, category);
 
+    const baseSlug = slugify(title);
+    let slug = baseSlug;
     let number = 2;
 
-    while (
-      usedSlugs.has(slug)
-    ) {
-
-      slug =
-        `${baseSlug}-${number}`;
-
+    while (usedSlugs.has(slug)) {
+      slug = `${baseSlug}-${number}`;
       number++;
-
     }
 
     usedSlugs.add(slug);
 
-    const html =
-      createGameHtml(
-        game,
-        slug
-      );
+    preparedGames.push({
+      title,
+      slug,
+      filename: `${slug}.html`,
+      gameUrl,
+      thumbnail,
+      category,
+      description,
+      instructions,
+      tips
+    });
+  }
+
+  for (const gameMeta of preparedGames) {
+    const relatedGames = getRelatedGames(
+      preparedGames,
+      gameMeta.slug,
+      gameMeta.category
+    );
+
+    const html = createGameHtml(gameMeta, relatedGames);
 
     if (!html) {
       continue;
     }
 
-    const filename =
-      `${slug}.html`;
-
     fs.writeFileSync(
-      path.join(
-        gamesDir,
-        filename
-      ),
+      path.join(gamesDir, gameMeta.filename),
       html,
       "utf8"
     );
-
-    generatedGames.push({
-      title: title,
-      slug: slug,
-      filename: filename
-    });
-
   }
 
   // Save list of generated files.
   fs.writeFileSync(
     manifestPath,
     JSON.stringify(
-      generatedGames.map(
-        game => game.filename
-      ),
+      preparedGames.map(game => game.filename),
       null,
       2
     ),
@@ -696,50 +1007,33 @@ async function main() {
 
   // Create the games directory index.
   fs.writeFileSync(
-    path.join(
-      gamesDir,
-      "index.html"
-    ),
-    createGamesIndex(
-      generatedGames
-    ),
+    path.join(gamesDir, "index.html"),
+    createGamesIndex(preparedGames),
     "utf8"
   );
 
   // Update sitemap.xml.
   fs.writeFileSync(
-    path.join(
-      process.cwd(),
-      "sitemap.xml"
-    ),
-    createSitemap(
-      generatedGames
-    ),
+    path.join(process.cwd(), "sitemap.xml"),
+    createSitemap(preparedGames),
     "utf8"
   );
 
   console.log("");
   console.log("====================================");
   console.log(
-    `Generated pages: ${generatedGames.length}`
+    `Generated pages: ${preparedGames.length}`
   );
   console.log("Sitemap updated.");
   console.log("====================================");
   console.log("");
-
 }
 
 main().catch(error => {
-
   console.error("");
-  console.error(
-    "GENERATION FAILED:"
-  );
-  console.error(
-    error
-  );
+  console.error("GENERATION FAILED:");
+  console.error(error);
   console.error("");
 
   process.exit(1);
-
 });
