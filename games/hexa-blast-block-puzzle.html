@@ -11,12 +11,12 @@
 >
 
 <title>
-Hexa Blast: Block Puzzle - Play Free Online | ArcadePulse
+Hexa Blast: Block Puzzle - Play Free Puzzle Game Online | ArcadePulse
 </title>
 
 <meta
   name="description"
-  content="Hexa Blast: Block Puzzle is a fun and addictive hexagon puzzle game that challenges your brain! Drag and drop colorful hexa blocks onto the board, fit the pieces together, and complete exciting puzzles. Explore increasingly challenging levels, improve your logic skills, and enjoy relaxing gameplay. Easy to learn but hard to master, Hexa Blast is perfect for puzzle lovers of all ages. Play anytime on desktop or mobile. No download required! Created by CraDiff Studio, developer of the original Block Hexagon Puzzle."
+  content="Hexa Blast: Block Puzzle is a fun and addictive hexagon puzzle game that challenges your brain! Drag and drop colorful hexa blocks onto the board, fit the..."
 >
 
 <meta
@@ -36,7 +36,7 @@ Hexa Blast: Block Puzzle - Play Free Online | ArcadePulse
 
 <meta
   property="og:description"
-  content="Hexa Blast: Block Puzzle is a fun and addictive hexagon puzzle game that challenges your brain! Drag and drop colorful hexa blocks onto the board, fit the pieces together, and complete exciting puzzles. Explore increasingly challenging levels, improve your logic skills, and enjoy relaxing gameplay. Easy to learn but hard to master, Hexa Blast is perfect for puzzle lovers of all ages. Play anytime on desktop or mobile. No download required! Created by CraDiff Studio, developer of the original Block Hexagon Puzzle."
+  content="Hexa Blast: Block Puzzle is a fun and addictive hexagon puzzle game that challenges your brain! Drag and drop colorful hexa blocks onto the board, fit the..."
 >
 
 <meta
@@ -72,15 +72,40 @@ body {
 header {
   background: #0b1d35;
   border-bottom: 1px solid #1b3557;
-  padding: 20px;
-  text-align: center;
+  padding: 18px 20px;
 }
 
-header a {
+.nav-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+header a.brand {
   color: #4da3ff;
   text-decoration: none;
-  font-size: 28px;
+  font-size: 26px;
   font-weight: bold;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+nav a {
+  color: #d6e4f5;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #4da3ff;
 }
 
 main {
@@ -89,10 +114,26 @@ main {
   padding: 25px 15px 60px;
 }
 
+.badge {
+  display: inline-block;
+  background: #122b4d;
+  color: #7cc0ff;
+  border: 1px solid #264c7d;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.hero-head {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
 h1 {
   text-align: center;
   font-size: 32px;
-  margin-bottom: 15px;
+  margin: 0 0 12px;
 }
 
 .description {
@@ -100,15 +141,16 @@ h1 {
   margin: 0 auto 25px;
   color: #b8c7d9;
   text-align: center;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .game-image {
   display: block;
   width: 100%;
-  max-width: 400px;
+  max-width: 360px;
   margin: 0 auto 25px;
   border-radius: 12px;
+  border: 1px solid #1b3557;
 }
 
 .game-container {
@@ -127,9 +169,82 @@ iframe {
   background: #000000;
 }
 
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.guide-card {
+  background: #0b1d35;
+  border: 1px solid #1b3557;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.guide-card h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: #4da3ff;
+}
+
+.guide-card p,
+.guide-card li {
+  color: #c6d5e8;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.guide-card ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.related-section {
+  margin-top: 35px;
+}
+
+.related-section h2 {
+  font-size: 22px;
+  margin: 0 0 16px;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.related-card {
+  display: block;
+  background: #0b1d35;
+  border: 1px solid #1b3557;
+  border-radius: 10px;
+  padding: 14px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.related-card:hover {
+  border-color: #4da3ff;
+}
+
+.related-cat {
+  display: block;
+  font-size: 11px;
+  color: #7cc0ff;
+  margin-bottom: 6px;
+}
+
+.related-title {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
 .back {
   display: inline-block;
-  margin-top: 25px;
+  margin-top: 28px;
   color: #4da3ff;
   text-decoration: none;
 }
@@ -139,10 +254,29 @@ iframe {
 }
 
 footer {
-  padding: 30px;
+  padding: 30px 20px;
   text-align: center;
   color: #8294aa;
   border-top: 1px solid #1b3557;
+  background: #0b1d35;
+}
+
+.footer-links {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.footer-links a {
+  color: #9cb2cc;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.footer-links a:hover {
+  color: #4da3ff;
 }
 
 @media (max-width: 700px) {
@@ -162,10 +296,41 @@ footer {
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "VideoGame",
-  "name": "Hexa Blast: Block Puzzle",
-  "description": "Hexa Blast: Block Puzzle is a fun and addictive hexagon puzzle game that challenges your brain! Drag and drop colorful hexa blocks onto the board, fit the pieces together, and complete exciting puzzles. Explore increasingly challenging levels, improve your logic skills, and enjoy relaxing gameplay. Easy to learn but hard to master, Hexa Blast is perfect for puzzle lovers of all ages. Play anytime on desktop or mobile. No download required! Created by CraDiff Studio, developer of the original Block Hexagon Puzzle.",
-  "url": "https://mon-site-jeux-dqxm.vercel.app/games/hexa-blast-block-puzzle.html"
+  "@graph": [
+    {
+      "@type": "VideoGame",
+      "name": "Hexa Blast: Block Puzzle",
+      "description": "Hexa Blast: Block Puzzle is a fun and addictive hexagon puzzle game that challenges your brain! Drag and drop colorful hexa blocks onto the board, fit the pieces together, and complete exciting puzzles. Explore increasingly challenging levels, improve your logic skills, and enjoy relaxing gameplay. Easy to learn but hard to master, Hexa Blast is perfect for puzzle lovers of all ages. Play anytime on desktop or mobile. No download required! Created by CraDiff Studio, developer of the original Block Hexagon Puzzle.",
+      "genre": "Puzzle",
+      "applicationCategory": "Game",
+      "playMode": "SinglePlayer",
+      "url": "https://mon-site-jeux-dqxm.vercel.app/games/hexa-blast-block-puzzle.html",
+      "image": "https://img.gamemonetize.com/e0it3lkul0nu23v7uzr4dwjhbxpb3ugk/512x384.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mon-site-jeux-dqxm.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Games",
+          "item": "https://mon-site-jeux-dqxm.vercel.app/games/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Hexa Blast: Block Puzzle",
+          "item": "https://mon-site-jeux-dqxm.vercel.app/games/hexa-blast-block-puzzle.html"
+        }
+      ]
+    }
+  ]
 }
 </script>
 
@@ -174,18 +339,28 @@ footer {
 <body>
 
 <header>
-
-<a href="https://mon-site-jeux-dqxm.vercel.app/">
-ArcadePulse
-</a>
-
+  <div class="nav-wrap">
+    <a class="brand" href="https://mon-site-jeux-dqxm.vercel.app/">
+      ArcadePulse
+    </a>
+    <nav aria-label="Primary Navigation">
+      <a href="https://mon-site-jeux-dqxm.vercel.app/">Home</a>
+      <a href="https://mon-site-jeux-dqxm.vercel.app/games/">All Games</a>
+      <a href="https://mon-site-jeux-dqxm.vercel.app/about.html">About</a>
+      <a href="https://mon-site-jeux-dqxm.vercel.app/privacy.html">Privacy</a>
+      <a href="https://mon-site-jeux-dqxm.vercel.app/contact.html">Contact</a>
+    </nav>
+  </div>
 </header>
 
 <main>
 
-<h1>
-Hexa Blast: Block Puzzle
-</h1>
+<div class="hero-head">
+  <span class="badge">Puzzle</span>
+  <h1>
+    Hexa Blast: Block Puzzle
+  </h1>
+</div>
 
 <p class="description">
 Hexa Blast: Block Puzzle is a fun and addictive hexagon puzzle game that challenges your brain! Drag and drop colorful hexa blocks onto the board, fit the pieces together, and complete exciting puzzles. Explore increasingly challenging levels, improve your logic skills, and enjoy relaxing gameplay. Easy to learn but hard to master, Hexa Blast is perfect for puzzle lovers of all ages. Play anytime on desktop or mobile. No download required! Created by CraDiff Studio, developer of the original Block Hexagon Puzzle.
@@ -194,7 +369,7 @@ Hexa Blast: Block Puzzle is a fun and addictive hexagon puzzle game that challen
 
       <img
         src="https://img.gamemonetize.com/e0it3lkul0nu23v7uzr4dwjhbxpb3ugk/512x384.jpg"
-        alt="Hexa Blast: Block Puzzle"
+        alt="Hexa Blast: Block Puzzle gameplay preview"
         class="game-image"
         loading="lazy"
       >
@@ -212,6 +387,56 @@ Hexa Blast: Block Puzzle is a fun and addictive hexagon puzzle game that challen
 
 </div>
 
+<section class="guide-grid" aria-label="Game Guide">
+  <article class="guide-card">
+    <h2>How to Play Hexa Blast: Block Puzzle</h2>
+    <p>Desktop Use your mouse to click drag and drop hexagon blocks onto the puzzle board Mobile Touch and drag the colorful blocks with your finger then release to place them Goal Fit all the hexagon pieces into the board to complete each puzzle and unl</p>
+  </article>
+  <article class="guide-card">
+    <h2>Tips &amp; Gameplay Notes</h2>
+    <ul>
+      <li>Take the first moments in Hexa Blast: Block Puzzle to test responsiveness and controls before rushing into high-risk moves.</li><li>In Puzzle games, pattern recognition and steady timing usually beat frantic button-mashing.</li><li>Replay Hexa Blast: Block Puzzle to refine your route, optimize resource use, and set a stronger personal record.</li>
+    </ul>
+  </article>
+</section>
+
+<section class="related-section" aria-label="More Games">
+  <h2>More Free Games to Try</h2>
+  <div class="related-grid">
+    
+      <a class="related-card" href="https://mon-site-jeux-dqxm.vercel.app/games/project-bomb-2.html">
+        <span class="related-cat">Puzzle</span>
+        <strong class="related-title">Project Bomb 2</strong>
+      </a>
+    
+      <a class="related-card" href="https://mon-site-jeux-dqxm.vercel.app/games/smash-mania.html">
+        <span class="related-cat">Puzzle</span>
+        <strong class="related-title">Smash Mania</strong>
+      </a>
+    
+      <a class="related-card" href="https://mon-site-jeux-dqxm.vercel.app/games/block-strategy-puzzles.html">
+        <span class="related-cat">Puzzle</span>
+        <strong class="related-title">Block Strategy Puzzles</strong>
+      </a>
+    
+      <a class="related-card" href="https://mon-site-jeux-dqxm.vercel.app/games/sweet-match-puzzle.html">
+        <span class="related-cat">Puzzle</span>
+        <strong class="related-title">Sweet Match Puzzle</strong>
+      </a>
+    
+      <a class="related-card" href="https://mon-site-jeux-dqxm.vercel.app/games/candy-combo-trail.html">
+        <span class="related-cat">Puzzle</span>
+        <strong class="related-title">Candy Combo Trail</strong>
+      </a>
+    
+      <a class="related-card" href="https://mon-site-jeux-dqxm.vercel.app/games/cat-sort-kitten-rescue.html">
+        <span class="related-cat">Puzzle</span>
+        <strong class="related-title">Cat Sort: Kitten Rescue</strong>
+      </a>
+    
+  </div>
+</section>
+
 <a
   class="back"
   href="https://mon-site-jeux-dqxm.vercel.app/"
@@ -223,8 +448,16 @@ Hexa Blast: Block Puzzle is a fun and addictive hexagon puzzle game that challen
 
 <footer>
 
-© 2026
-ArcadePulse — Free Online Games
+<div>
+© 2026 ArcadePulse — Free Online Games
+</div>
+<div class="footer-links">
+  <a href="https://mon-site-jeux-dqxm.vercel.app/">Home</a>
+  <a href="https://mon-site-jeux-dqxm.vercel.app/games/">All Games</a>
+  <a href="https://mon-site-jeux-dqxm.vercel.app/about.html">About Us</a>
+  <a href="https://mon-site-jeux-dqxm.vercel.app/privacy.html">Privacy Policy</a>
+  <a href="https://mon-site-jeux-dqxm.vercel.app/contact.html">Contact</a>
+</div>
 
 </footer>
 

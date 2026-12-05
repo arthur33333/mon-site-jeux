@@ -11,12 +11,12 @@
 >
 
 <title>
-Siren City  Ambulance Game - Play Free Online | ArcadePulse
+Siren City Ambulance Game - Play Free 3D Game Online | ArcadePulse
 </title>
 
 <meta
   name="description"
-  content="Every second counts in Siren City! You drive an ambulance on emergency calls across a busy 3D city. Switch on your siren, weave through traffic and get to the accident scene fast. Your paramedics jump out, carry the stretcher to the patient and load them into the ambulance. Then rush to the hospital, but drive smoothly: hard braking and crashes lower the patients Stability meter. Features: - 40 levels in 8 chapters: First Shift, Rush Hour, Night Calls, Market Mayhem, Highway Crash, Storm Emergencies, Midnight Pile-up and Disaster Day - Golden Minute timer: arrive early to earn bonus time for the hospital run - Stability meter: keep the ride"
+  content="Every second counts in Siren City! You drive an ambulance on emergency calls across a busy 3D city. Switch on your siren, weave through traffic and get to..."
 >
 
 <meta
@@ -31,12 +31,12 @@ Siren City  Ambulance Game - Play Free Online | ArcadePulse
 
 <meta
   property="og:title"
-  content="Siren City  Ambulance Game - ArcadePulse"
+  content="Siren City Ambulance Game - ArcadePulse"
 >
 
 <meta
   property="og:description"
-  content="Every second counts in Siren City! You drive an ambulance on emergency calls across a busy 3D city. Switch on your siren, weave through traffic and get to the accident scene fast. Your paramedics jump out, carry the stretcher to the patient and load them into the ambulance. Then rush to the hospital, but drive smoothly: hard braking and crashes lower the patients Stability meter. Features: - 40 levels in 8 chapters: First Shift, Rush Hour, Night Calls, Market Mayhem, Highway Crash, Storm Emergencies, Midnight Pile-up and Disaster Day - Golden Minute timer: arrive early to earn bonus time for the hospital run - Stability meter: keep the ride"
+  content="Every second counts in Siren City! You drive an ambulance on emergency calls across a busy 3D city. Switch on your siren, weave through traffic and get to..."
 >
 
 <meta
@@ -72,15 +72,40 @@ body {
 header {
   background: #0b1d35;
   border-bottom: 1px solid #1b3557;
-  padding: 20px;
-  text-align: center;
+  padding: 18px 20px;
 }
 
-header a {
+.nav-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+header a.brand {
   color: #4da3ff;
   text-decoration: none;
-  font-size: 28px;
+  font-size: 26px;
   font-weight: bold;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+nav a {
+  color: #d6e4f5;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #4da3ff;
 }
 
 main {
@@ -89,10 +114,26 @@ main {
   padding: 25px 15px 60px;
 }
 
+.badge {
+  display: inline-block;
+  background: #122b4d;
+  color: #7cc0ff;
+  border: 1px solid #264c7d;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.hero-head {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
 h1 {
   text-align: center;
   font-size: 32px;
-  margin-bottom: 15px;
+  margin: 0 0 12px;
 }
 
 .description {
@@ -100,15 +141,16 @@ h1 {
   margin: 0 auto 25px;
   color: #b8c7d9;
   text-align: center;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .game-image {
   display: block;
   width: 100%;
-  max-width: 400px;
+  max-width: 360px;
   margin: 0 auto 25px;
   border-radius: 12px;
+  border: 1px solid #1b3557;
 }
 
 .game-container {
@@ -127,9 +169,82 @@ iframe {
   background: #000000;
 }
 
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.guide-card {
+  background: #0b1d35;
+  border: 1px solid #1b3557;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.guide-card h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: #4da3ff;
+}
+
+.guide-card p,
+.guide-card li {
+  color: #c6d5e8;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.guide-card ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.related-section {
+  margin-top: 35px;
+}
+
+.related-section h2 {
+  font-size: 22px;
+  margin: 0 0 16px;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.related-card {
+  display: block;
+  background: #0b1d35;
+  border: 1px solid #1b3557;
+  border-radius: 10px;
+  padding: 14px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.related-card:hover {
+  border-color: #4da3ff;
+}
+
+.related-cat {
+  display: block;
+  font-size: 11px;
+  color: #7cc0ff;
+  margin-bottom: 6px;
+}
+
+.related-title {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
 .back {
   display: inline-block;
-  margin-top: 25px;
+  margin-top: 28px;
   color: #4da3ff;
   text-decoration: none;
 }
@@ -139,10 +254,29 @@ iframe {
 }
 
 footer {
-  padding: 30px;
+  padding: 30px 20px;
   text-align: center;
   color: #8294aa;
   border-top: 1px solid #1b3557;
+  background: #0b1d35;
+}
+
+.footer-links {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.footer-links a {
+  color: #9cb2cc;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.footer-links a:hover {
+  color: #4da3ff;
 }
 
 @media (max-width: 700px) {
@@ -162,10 +296,41 @@ footer {
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "VideoGame",
-  "name": "Siren City  Ambulance Game",
-  "description": "Every second counts in Siren City! You drive an ambulance on emergency calls across a busy 3D city. Switch on your siren, weave through traffic and get to the accident scene fast. Your paramedics jump out, carry the stretcher to the patient and load them into the ambulance. Then rush to the hospital, but drive smoothly: hard braking and crashes lower the patients Stability meter. Features: - 40 levels in 8 chapters: First Shift, Rush Hour, Night Calls, Market Mayhem, Highway Crash, Storm Emergencies, Midnight Pile-up and Disaster Day - Golden Minute timer: arrive early to earn bonus time for the hospital run - Stability meter: keep the ride",
-  "url": "https://mon-site-jeux-dqxm.vercel.app/games/siren-city-ambulance-game.html"
+  "@graph": [
+    {
+      "@type": "VideoGame",
+      "name": "Siren City Ambulance Game",
+      "description": "Every second counts in Siren City! You drive an ambulance on emergency calls across a busy 3D city. Switch on your siren, weave through traffic and get to the accident scene fast. Your paramedics jump out, carry the stretcher to the patient and load them into the ambulance. Then rush to the hospital, but drive smoothly: hard braking and crashes lower the patients Stability meter. Features: - 40 levels in 8 chapters: First Shift, Rush Hour, Night Calls, Market Mayhem, Highway Crash, Storm Emergencies, Midnight Pile-up and Disaster Day - Golden Minute timer: arrive early to earn bonus time for the hospital run - Stability meter: keep the ride",
+      "genre": "3D",
+      "applicationCategory": "Game",
+      "playMode": "SinglePlayer",
+      "url": "https://mon-site-jeux-dqxm.vercel.app/games/siren-city-ambulance-game.html",
+      "image": "https://img.gamemonetize.com/lo52ehnj192vzzwkdz3uygeag4jfz5p6/512x384.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mon-site-jeux-dqxm.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Games",
+          "item": "https://mon-site-jeux-dqxm.vercel.app/games/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Siren City Ambulance Game",
+          "item": "https://mon-site-jeux-dqxm.vercel.app/games/siren-city-ambulance-game.html"
+        }
+      ]
+    }
+  ]
 }
 </script>
 
@@ -174,18 +339,28 @@ footer {
 <body>
 
 <header>
-
-<a href="https://mon-site-jeux-dqxm.vercel.app/">
-ArcadePulse
-</a>
-
+  <div class="nav-wrap">
+    <a class="brand" href="https://mon-site-jeux-dqxm.vercel.app/">
+      ArcadePulse
+    </a>
+    <nav aria-label="Primary Navigation">
+      <a href="https://mon-site-jeux-dqxm.vercel.app/">Home</a>
+      <a href="https://mon-site-jeux-dqxm.vercel.app/games/">All Games</a>
+      <a href="https://mon-site-jeux-dqxm.vercel.app/about.html">About</a>
+      <a href="https://mon-site-jeux-dqxm.vercel.app/privacy.html">Privacy</a>
+      <a href="https://mon-site-jeux-dqxm.vercel.app/contact.html">Contact</a>
+    </nav>
+  </div>
 </header>
 
 <main>
 
-<h1>
-Siren City  Ambulance Game
-</h1>
+<div class="hero-head">
+  <span class="badge">3D</span>
+  <h1>
+    Siren City Ambulance Game
+  </h1>
+</div>
 
 <p class="description">
 Every second counts in Siren City! You drive an ambulance on emergency calls across a busy 3D city. Switch on your siren, weave through traffic and get to the accident scene fast. Your paramedics jump out, carry the stretcher to the patient and load them into the ambulance. Then rush to the hospital, but drive smoothly: hard braking and crashes lower the patients Stability meter. Features: - 40 levels in 8 chapters: First Shift, Rush Hour, Night Calls, Market Mayhem, Highway Crash, Storm Emergencies, Midnight Pile-up and Disaster Day - Golden Minute timer: arrive early to earn bonus time for the hospital run - Stability meter: keep the ride
@@ -194,7 +369,7 @@ Every second counts in Siren City! You drive an ambulance on emergency calls acr
 
       <img
         src="https://img.gamemonetize.com/lo52ehnj192vzzwkdz3uygeag4jfz5p6/512x384.jpg"
-        alt="Siren City  Ambulance Game"
+        alt="Siren City Ambulance Game gameplay preview"
         class="game-image"
         loading="lazy"
       >
@@ -204,13 +379,63 @@ Every second counts in Siren City! You drive an ambulance on emergency calls acr
 
 <iframe
   src="https://html5.gamemonetize.co/lo52ehnj192vzzwkdz3uygeag4jfz5p6/"
-  title="Siren City  Ambulance Game"
+  title="Siren City Ambulance Game"
   allowfullscreen
   loading="lazy"
   referrerpolicy="no-referrer-when-downgrade">
 </iframe>
 
 </div>
+
+<section class="guide-grid" aria-label="Game Guide">
+  <article class="guide-card">
+    <h2>How to Play Siren City Ambulance Game</h2>
+    <p>W uarr Accelerate S darr Brake Reverse A larr Steer left D rarr Steer right Space Handbrake Left Shift Nitro boost H Siren on off Esc Pause R Restart level Enter</p>
+  </article>
+  <article class="guide-card">
+    <h2>Tips &amp; Gameplay Notes</h2>
+    <ul>
+      <li>Take the first moments in Siren City Ambulance Game to test responsiveness and controls before rushing into high-risk moves.</li><li>In 3D games, pattern recognition and steady timing usually beat frantic button-mashing.</li><li>Replay Siren City Ambulance Game to refine your route, optimize resource use, and set a stronger personal record.</li>
+    </ul>
+  </article>
+</section>
+
+<section class="related-section" aria-label="More Games">
+  <h2>More Free Games to Try</h2>
+  <div class="related-grid">
+    
+      <a class="related-card" href="https://mon-site-jeux-dqxm.vercel.app/games/rampocalypse-mega-stunt.html">
+        <span class="related-cat">3D</span>
+        <strong class="related-title">Rampocalypse: Mega Stunt</strong>
+      </a>
+    
+      <a class="related-card" href="https://mon-site-jeux-dqxm.vercel.app/games/beastrise-mega-ramp.html">
+        <span class="related-cat">3D</span>
+        <strong class="related-title">BeastRise: Mega Ramp</strong>
+      </a>
+    
+      <a class="related-card" href="https://mon-site-jeux-dqxm.vercel.app/games/extreme-airborne-stunts.html">
+        <span class="related-cat">3D</span>
+        <strong class="related-title">Extreme Airborne Stunts</strong>
+      </a>
+    
+      <a class="related-card" href="https://mon-site-jeux-dqxm.vercel.app/games/parkvanta-3d.html">
+        <span class="related-cat">3D</span>
+        <strong class="related-title">ParkVanta 3D</strong>
+      </a>
+    
+      <a class="related-card" href="https://mon-site-jeux-dqxm.vercel.app/games/farmhaul-x-agri-transport-simulator.html">
+        <span class="related-cat">3D</span>
+        <strong class="related-title">FarmHaul X: Agri Transport Simulator</strong>
+      </a>
+    
+      <a class="related-card" href="https://mon-site-jeux-dqxm.vercel.app/games/apex-sports-parking-mega-drive.html">
+        <span class="related-cat">3D</span>
+        <strong class="related-title">Apex Sports Parking: Mega Drive</strong>
+      </a>
+    
+  </div>
+</section>
 
 <a
   class="back"
@@ -223,8 +448,16 @@ Every second counts in Siren City! You drive an ambulance on emergency calls acr
 
 <footer>
 
-© 2026
-ArcadePulse — Free Online Games
+<div>
+© 2026 ArcadePulse — Free Online Games
+</div>
+<div class="footer-links">
+  <a href="https://mon-site-jeux-dqxm.vercel.app/">Home</a>
+  <a href="https://mon-site-jeux-dqxm.vercel.app/games/">All Games</a>
+  <a href="https://mon-site-jeux-dqxm.vercel.app/about.html">About Us</a>
+  <a href="https://mon-site-jeux-dqxm.vercel.app/privacy.html">Privacy Policy</a>
+  <a href="https://mon-site-jeux-dqxm.vercel.app/contact.html">Contact</a>
+</div>
 
 </footer>
 
