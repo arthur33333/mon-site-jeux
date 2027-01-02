@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+Midnight Dominoes - Play Free Puzzle Game Online | ArcadePulse
+</title>
+
+<meta
+  name="description"
+  content="The house is asleep and the dominoes are out. Draw a line across the table and real 3D dominoes stand up behind your cursor. Then give the first one a push..."
+>
+
+<meta
+  name="robots"
+  content="index, follow"
+>
+
+<link
+  rel="canonical"
+  href="https://mon-site-jeux-dqxm.vercel.app/games/midnight-dominoes.html"
+>
+
+<meta
+  property="og:title"
+  content="Midnight Dominoes - ArcadePulse"
+>
+
+<meta
+  property="og:description"
+  content="The house is asleep and the dominoes are out. Draw a line across the table and real 3D dominoes stand up behind your cursor. Then give the first one a push..."
+>
+
+<meta
+  property="og:url"
+  content="https://mon-site-jeux-dqxm.vercel.app/games/midnight-dominoes.html"
+>
+
+<meta
+  property="og:type"
+  content="website"
+>
+
+
+<meta
+  property="og:image"
+  content="https://img.gamemonetize.com/qgb3jbteteqd4xcjspjk3x31t5v63ee0/512x384.jpg"
+>
+
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #071426;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #0b1d35;
+  border-bottom: 1px solid #1b3557;
+  padding: 18px 20px;
+}
+
+.nav-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+header a.brand {
+  color: #4da3ff;
+  text-decoration: none;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+nav a {
+  color: #d6e4f5;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #4da3ff;
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 25px 15px 60px;
+}
+
+.badge {
+  display: inline-block;
+  background: #122b4d;
+  color: #7cc0ff;
+  border: 1px solid #264c7d;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.hero-head {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 32px;
+  margin: 0 0 12px;
+}
+
+.description {
+  max-width: 850px;
+  margin: 0 auto 25px;
+  color: #b8c7d9;
+  text-align: center;
+  line-height: 1.65;
+}
+
+.game-image {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto 25px;
+  border-radius: 12px;
+  border: 1px solid #1b3557;
+}
+
+.game-container {
+  background: #0b1d35;
+  border: 1px solid #1b3557;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+iframe {
+  display: block;
+  width: 100%;
+  height: 650px;
+  border: 0;
+  border-radius: 8px;
+  background: #000000;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.guide-card {
+  background: #0b1d35;
+  border: 1px solid #1b3557;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.guide-card h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: #4da3ff;
+}
+
+.guide-card p,
+.guide-card li {
+  color: #c6d5e8;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.guide-card ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.related-section {
+  margin-top: 35px;
+}
+
+.related-section h2 {
+  font-size: 22px;
+  margin: 0 0 16px;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.related-card {
+  display: block;
+  background: #0b1d35;
+  border: 1px solid #1b3557;
+  border-radius: 10px;
+  padding: 14px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.related-card:hover {
+  border-color: #4da3ff;
+}
+
+.related-cat {
+  display: block;
+  font-size: 11px;
+  color: #7cc0ff;
+  margin-bottom: 6px;
+}
+
+.related-title {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 28px;
+  color: #4da3ff;
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+footer {
+  padding: 30px 20px;
+  text-align: center;
+  color: #8294aa;
+  border-top: 1px solid #1b3557;
+  background: #0b1d35;
+}
+
+.footer-links {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.footer-links a {
+  color: #9cb2cc;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.footer-links a:hover {
+  color: #4da3ff;
+}
+
+@media (max-width: 700px) {
+
+  h1 {
+    font-size: 25px;
+  }
+
+  iframe {
+    height: 500px;
+  }
+
+}
+
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "VideoGame",
+      "name": "Midnight Dominoes",
+      "description": "The house is asleep and the dominoes are out. Draw a line across the table and real 3D dominoes stand up behind your cursor. Then give the first one a push and watch the whole chain fall, playing a tune on its way to the bell. Solve 14 puzzles in five cosy rooms: a midnight study, a sunny kitchen, an attic floor, a snowy window seat and a marble ballroom. Curve around mugs and books, split the line to ring several bells, topple giant books and set marbles rolling down wooden tracks. Use fewer dominoes to earn three stars, or open the free table and build anything you like.",
+      "genre": "Puzzle",
+      "applicationCategory": "Game",
+      "playMode": "SinglePlayer",
+      "url": "https://mon-site-jeux-dqxm.vercel.app/games/midnight-dominoes.html",
+      "image": "https://img.gamemonetize.com/qgb3jbteteqd4xcjspjk3x31t5v63ee0/512x384.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mon-site-jeux-dqxm.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Games",
+          "item": "https://mon-site-jeux-dqxm.vercel.app/games/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Midnight Dominoes",
+          "item": "https://mon-site-jeux-dqxm.vercel.app/games/midnight-dominoes.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</head>
+
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a class="brand" href="https://mon-site-jeux-dqxm.vercel.app/">
+      ArcadePulse
+    </a>
+    <nav aria-label="Primary Navigation">
+      <a href="https://mon-site-jeux-dqxm.vercel.app/">Home</a>
+      <a href="https://mon-site-jeux-dqxm.vercel.app/games/">All Games</a>
+      <a href="https://mon-site-jeux-dqxm.vercel.app/about.html">About</a>
+      <a href="https://mon-site-jeux-dqxm.vercel.app/privacy.html">Privacy</a>
+      <a href="https://mon-site-jeux-dqxm.vercel.app/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="hero-head">
+  <span class="badge">Puzzle</span>
+  <h1>
+    Midnight Dominoes
+  </h1>
+</div>
+
+<p class="description">
+The house is asleep and the dominoes are out. Draw a line across the table and real 3D dominoes stand up behind your cursor. Then give the first one a push and watch the whole chain fall, playing a tune on its way to the bell. Solve 14 puzzles in five cosy rooms: a midnight study, a sunny kitchen, an attic floor, a snowy window seat and a marble ballroom. Curve around mugs and books, split the line to ring several bells, topple giant books and set marbles rolling down wooden tracks. Use fewer dominoes to earn three stars, or open the free table and build anything you like.
+</p>
+
+
+      <img
+        src="https://img.gamemonetize.com/qgb3jbteteqd4xcjspjk3x31t5v63ee0/512x384.jpg"
+        alt="Midnight Dominoes gameplay preview"
+        class="game-image"
+        loading="lazy"
+      >
+    
+
+<div class="game-container">
+
+<iframe
+  src="https://html5.gamemonetize.co/qgb3jbteteqd4xcjspjk3x31t5v63ee0/"
+  title="Midnight Dominoes"
+  allowfullscreen
+  loading="lazy"
+  referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+
+</div>
+
+<section class="guide-grid" aria-label="Game Guide">
+  <article class="guide-card">
+    <h2>How to Play Midnight Dominoes</h2>
+    <p>Mouse or touch Hold and draw to place dominoes Start next to a standing domino to join or split a line Press Push to knock over the gold domino Undo removes the last line Clear removes them all If a bell stays silent everything winds back up so you</p>
+  </article>
+  <article class="guide-card">
+    <h2>Tips &amp; Gameplay Notes</h2>
+    <ul>
+      <li>Take the first moments in Midnight Dominoes to test responsiveness and controls before rushing into high-risk moves.</li><li>In Puzzle games, pattern recognition and steady timing usually beat frantic button-mashing.</li><li>Replay Midnight Dominoes to refine your route, optimize resource use, and set a stronger personal record.</li>
+    </ul>
+  </article>
+</section>
+
+<section class="related-section" aria-label="More Games">
+  <h2>More Free Games to Try</h2>
+  <div class="related-grid">
+    
+      <a class="related-card" href="https://mon-site-jeux-dqxm.vercel.app/games/snow-penguin-runner-game.html">
+        <span class="related-cat">Puzzle</span>
+        <strong class="related-title">Snow Penguin Runner Game</strong>
+      </a>
+    
+      <a class="related-card" href="https://mon-site-jeux-dqxm.vercel.app/games/lamplight-junction.html">
+        <span class="related-cat">Puzzle</span>
+        <strong class="related-title">Lamplight Junction</strong>
+      </a>
+    
+      <a class="related-card" href="https://mon-site-jeux-dqxm.vercel.app/games/out-of-the-square.html">
+        <span class="related-cat">Puzzle</span>
+        <strong class="related-title">Out of the square</strong>
+      </a>
+    
+      <a class="related-card" href="https://mon-site-jeux-dqxm.vercel.app/games/dice-chess-roll-amp-rule.html">
+        <span class="related-cat">Puzzle</span>
+        <strong class="related-title">Dice Chess: Roll &amp;amp; Rule</strong>
+      </a>
+    
+      <a class="related-card" href="https://mon-site-jeux-dqxm.vercel.app/games/hungry-frogs.html">
+        <span class="related-cat">Puzzle</span>
+        <strong class="related-title">Hungry Frogs</strong>
+      </a>
+    
+      <a class="related-card" href="https://mon-site-jeux-dqxm.vercel.app/games/zip-world.html">
+        <span class="related-cat">Puzzle</span>
+        <strong class="related-title">Zip World</strong>
+      </a>
+    
+  </div>
+</section>
+
+<a
+  class="back"
+  href="https://mon-site-jeux-dqxm.vercel.app/"
+>
+← Back to all free online games
+</a>
+
+</main>
+
+<footer>
+
+<div>
+© 2027 ArcadePulse — Free Online Games
+</div>
+<div class="footer-links">
+  <a href="https://mon-site-jeux-dqxm.vercel.app/">Home</a>
+  <a href="https://mon-site-jeux-dqxm.vercel.app/games/">All Games</a>
+  <a href="https://mon-site-jeux-dqxm.vercel.app/about.html">About Us</a>
+  <a href="https://mon-site-jeux-dqxm.vercel.app/privacy.html">Privacy Policy</a>
+  <a href="https://mon-site-jeux-dqxm.vercel.app/contact.html">Contact</a>
+</div>
+
+</footer>
+
+</body>
+
+</html>
